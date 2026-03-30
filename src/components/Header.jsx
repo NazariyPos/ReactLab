@@ -1,9 +1,9 @@
-function Header() {
+function Header({ title }) {
   return (
     <header className="app-header">
       <div>
         <p className="eyebrow">Music Workspace</p>
-        <h1>Playlist Manager</h1>
+        <h1>{title}</h1>
         <p className="subtitle">
           Manage tracks by title, artist, and duration in one clean queue.
         </p>

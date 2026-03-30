@@ -1,11 +1,11 @@
 import FilterBar from './FilterBar.jsx'
 import TrackList from './TrackList.jsx'
 
-function Main() {
+function Main({ tracks }) {
   return (
     <main className="app-main">
       <FilterBar />
-      <TrackList />
+      <TrackList tracks={tracks} />
     </main>
   )
 }
