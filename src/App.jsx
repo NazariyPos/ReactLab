@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import Header from './components/Header.jsx'
 import Main from './components/Main.jsx'
 import Footer from './components/Footer.jsx'
@@ -5,7 +6,7 @@ import './styles/app.css'
 
 function App() {
   const appTitle = 'Playlist Manager'
-  const tracks = [
+  const initialTracks = [
     {
       id: 1,
       title: 'Blinding Lights',
@@ -31,13 +32,26 @@ function App() {
       isPlaying: false,
     },
   ]
+  const [tracks, setTracks] = useState(initialTracks)
+
+  const handleTogglePlayback = (trackId) => {
+    setTracks((prevTracks) =>
+      prevTracks.map((track) =>
+        track.id === trackId
+          ? { ...track, isPlaying: !track.isPlaying }
+          : track,
+      ),
+    )
+  }
+
+  const activeTracksCount = tracks.filter((track) => track.isPlaying).length
 
   return (
     <>
       <div className="app">
-        <Header title={appTitle} />
-        <Main tracks={tracks} />
-        <Footer totalTracks={tracks.length} />
+        <Header title={appTitle} activeTracksCount={activeTracksCount} />
+        <Main tracks={tracks} onTogglePlayback={handleTogglePlayback} />
+        <Footer totalTracks={tracks.length} activeTracksCount={activeTracksCount} />
       </div>
     </>
   )

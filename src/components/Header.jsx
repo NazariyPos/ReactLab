@@ -1,4 +1,4 @@
-function Header({ title }) {
+function Header({ title, activeTracksCount }) {
   return (
     <header className="app-header">
       <div>
@@ -7,6 +7,7 @@ function Header({ title }) {
         <p className="subtitle">
           Manage tracks by title, artist, and duration in one clean queue.
         </p>
+        <p className="now-playing">Now playing: {activeTracksCount}</p>
       </div>
       <button type="button" className="primary-btn">
         + Add Track

@@ -35,6 +35,12 @@ h1 {
   color: var(--ink-soft);
 }
 
+.now-playing {
+  margin: 0.55rem 0 0;
+  color: var(--accent-strong);
+  font-weight: 600;
+}
+
 .app-main {
   padding: 1rem 0.3rem;
 }
@@ -95,13 +101,18 @@ h1 {
 
 .track-item {
   display: grid;
-  grid-template-columns: 1.8fr auto auto 1fr;
+  grid-template-columns: 1.8fr auto auto auto 1fr;
   align-items: center;
   gap: 0.8rem;
   border: 1px solid #e4d9c9;
   border-radius: 14px;
   padding: 0.8rem;
   background: #fffef9;
+}
+
+.track-item.playing {
+  border-color: #8ccab3;
+  background: #f2fbf7;
 }
 
 .track-meta h3 {
@@ -114,6 +125,24 @@ h1 {
 .priority {
   margin: 0.2rem 0 0;
   color: var(--ink-soft);
+}
+
+.status {
+  padding: 0.24rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.status-playing {
+  background: #def3ea;
+  color: #116747;
+}
+
+.status-paused {
+  background: #eee6d7;
+  color: #6f5a37;
 }
 
 .track-actions {

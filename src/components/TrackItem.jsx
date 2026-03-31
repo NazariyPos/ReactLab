@@ -1,6 +1,14 @@
-function TrackItem({ title, artist, duration, isPlaying, priority }) {
+function TrackItem({
+  id,
+  title,
+  artist,
+  duration,
+  isPlaying,
+  priority,
+  onTogglePlayback,
+}) {
   return (
-    <article className="track-item">
+    <article className={isPlaying ? 'track-item playing' : 'track-item'}>
       <div className="track-meta">
         <h3>{title}</h3>
         <p>{artist}</p>
@@ -8,9 +16,16 @@ function TrackItem({ title, artist, duration, isPlaying, priority }) {
 
       <p className="track-duration">{duration}</p>
       <span className="priority">Priority: {priority}</span>
+      <span className={isPlaying ? 'status status-playing' : 'status status-paused'}>
+        {isPlaying ? 'Playing' : 'Paused'}
+      </span>
 
       <div className="track-actions">
-        <button type="button" className="play-btn">
+        <button
+          type="button"
+          className="play-btn"
+          onClick={() => onTogglePlayback(id)}
+        >
           {isPlaying ? 'Pause' : 'Play'}
         </button>
         <button type="button" className="ghost-btn">
