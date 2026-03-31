@@ -1,15 +1,22 @@
-const filters = ['All Tracks', 'Favorites', 'Recently Added']
+const filters = [
+  { key: 'all', label: 'All' },
+  { key: 'playing', label: 'Playing' },
+  { key: 'paused', label: 'Paused' },
+]
 
-function FilterBar() {
+function FilterBar({ filterMode, onChangeFilter }) {
   return (
     <nav className="filter-bar" aria-label="Playlist filters">
-      {filters.map((filter, index) => (
+      {filters.map((filter) => (
         <button
-          key={filter}
+          key={filter.key}
           type="button"
-          className={index === 0 ? 'filter-btn active' : 'filter-btn'}
+          className={
+            filterMode === filter.key ? 'filter-btn active' : 'filter-btn'
+          }
+          onClick={() => onChangeFilter(filter.key)}
         >
-          {filter}
+          {filter.label}
         </button>
       ))}
     </nav>

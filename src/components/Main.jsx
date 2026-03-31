@@ -1,11 +1,15 @@
 import FilterBar from './FilterBar.jsx'
 import TrackList from './TrackList.jsx'
 
-function Main({ tracks, onTogglePlayback }) {
+function Main({ tracks, filterMode, onChangeFilter, onTogglePlayback }) {
   return (
     <main className="app-main">
-      <FilterBar />
-      <TrackList tracks={tracks} onTogglePlayback={onTogglePlayback} />
+      <FilterBar filterMode={filterMode} onChangeFilter={onChangeFilter} />
+      <TrackList
+        tracks={tracks}
+        filterMode={filterMode}
+        onTogglePlayback={onTogglePlayback}
+      />
     </main>
   )
 }

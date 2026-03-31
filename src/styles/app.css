@@ -99,6 +99,21 @@ h1 {
   gap: 0.75rem;
 }
 
+.list-hint {
+  margin: 0 0 0.65rem;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+.empty-state {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border: 1px dashed #d3c2a5;
+  border-radius: 12px;
+  background: #fff6e7;
+  color: #7b5f32;
+}
+
 .track-item {
   display: grid;
   grid-template-columns: 1.8fr auto auto auto 1fr;

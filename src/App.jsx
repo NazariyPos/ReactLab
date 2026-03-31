@@ -6,6 +6,7 @@ import './styles/app.css'
 
 function App() {
   const appTitle = 'Playlist Manager'
+  const [filterMode, setFilterMode] = useState('all')
   const initialTracks = [
     {
       id: 1,
@@ -50,7 +51,12 @@ function App() {
     <>
       <div className="app">
         <Header title={appTitle} activeTracksCount={activeTracksCount} />
-        <Main tracks={tracks} onTogglePlayback={handleTogglePlayback} />
+        <Main
+          tracks={tracks}
+          filterMode={filterMode}
+          onChangeFilter={setFilterMode}
+          onTogglePlayback={handleTogglePlayback}
+        />
         <Footer totalTracks={tracks.length} activeTracksCount={activeTracksCount} />
       </div>
     </>
