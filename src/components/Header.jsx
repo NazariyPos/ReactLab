@@ -9,9 +9,6 @@ function Header({ title, activeTracksCount }) {
         </p>
         <p className="now-playing">Now playing: {activeTracksCount}</p>
       </div>
-      <button type="button" className="primary-btn">
-        + Add Track
-      </button>
     </header>
   )
 }

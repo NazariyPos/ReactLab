@@ -45,6 +45,14 @@ function App() {
     )
   }
 
+  const handleAddTrack = (newTrack) => {
+    setTracks((prevTracks) => [...prevTracks, newTrack])
+  }
+
+  const handleRemoveTrack = (trackId) => {
+    setTracks((prevTracks) => prevTracks.filter((track) => track.id !== trackId))
+  }
+
   const activeTracksCount = tracks.filter((track) => track.isPlaying).length
 
   return (
@@ -55,7 +63,9 @@ function App() {
           tracks={tracks}
           filterMode={filterMode}
           onChangeFilter={setFilterMode}
+          onAddTrack={handleAddTrack}
           onTogglePlayback={handleTogglePlayback}
+          onRemoveTrack={handleRemoveTrack}
         />
         <Footer totalTracks={tracks.length} activeTracksCount={activeTracksCount} />
       </div>

@@ -1,6 +1,6 @@
 import TrackItem from './TrackItem.jsx'
 
-function TrackList({ tracks, filterMode, onTogglePlayback }) {
+function TrackList({ tracks, filterMode, onTogglePlayback, onRemoveTrack }) {
   const visibleTracks = tracks.filter((track) => {
     if (filterMode === 'playing') return track.isPlaying
     if (filterMode === 'paused') return !track.isPlaying
@@ -27,6 +27,7 @@ function TrackList({ tracks, filterMode, onTogglePlayback }) {
               isPlaying={track.isPlaying}
               priority={track.priority}
               onTogglePlayback={onTogglePlayback}
+              onRemoveTrack={onRemoveTrack}
             />
           ))}
         </section>

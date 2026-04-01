@@ -6,6 +6,7 @@ function TrackItem({
   isPlaying,
   priority,
   onTogglePlayback,
+  onRemoveTrack,
 }) {
   return (
     <article className={isPlaying ? 'track-item playing' : 'track-item'}>
@@ -28,7 +29,11 @@ function TrackItem({
         >
           {isPlaying ? 'Pause' : 'Play'}
         </button>
-        <button type="button" className="ghost-btn">
+        <button
+          type="button"
+          className="ghost-btn"
+          onClick={() => onRemoveTrack(id)}
+        >
           Remove
         </button>
       </div>

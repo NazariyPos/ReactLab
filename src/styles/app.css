@@ -45,6 +45,29 @@ h1 {
   padding: 1rem 0.3rem;
 }
 
+.track-input {
+  display: grid;
+  grid-template-columns: 1.4fr 1.2fr 0.9fr 0.8fr auto;
+  gap: 0.55rem;
+  margin-bottom: 0.95rem;
+}
+
+.track-input input,
+.track-input select {
+  width: 100%;
+  border: 1px solid #d8cab0;
+  border-radius: 10px;
+  padding: 0.55rem 0.65rem;
+  background: #fffdf7;
+  color: var(--ink);
+}
+
+.track-input input:focus,
+.track-input select:focus {
+  outline: 2px solid color-mix(in srgb, var(--ring) 55%, transparent);
+  outline-offset: 1px;
+}
+
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
@@ -173,6 +196,10 @@ h1 {
 }
 
 @media (max-width: 760px) {
+  .track-input {
+    grid-template-columns: 1fr;
+  }
+
   .track-item {
     grid-template-columns: 1fr;
   }
