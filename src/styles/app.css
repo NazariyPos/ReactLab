@@ -195,6 +195,51 @@ h1 {
   color: var(--ink-soft);
 }
 
+.api-section {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e5d9c6;
+}
+
+.api-section h2 {
+  margin: 0 0 0.7rem;
+  font-size: 1.1rem;
+}
+
+.api-loading {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.api-error {
+  margin: 0;
+  color: #b42318;
+}
+
+.api-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.65rem;
+}
+
+.api-card {
+  border: 1px solid #e4d9c9;
+  border-radius: 12px;
+  background: #fffef9;
+  padding: 0.7rem;
+}
+
+.api-task {
+  margin: 0 0 0.35rem;
+  color: var(--ink);
+}
+
+.api-meta {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+}
+
 @media (max-width: 760px) {
   .track-input {
     grid-template-columns: 1fr;

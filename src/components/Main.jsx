@@ -1,6 +1,7 @@
 import FilterBar from './FilterBar.jsx'
 import TrackInput from './TrackInput.jsx'
 import TrackList from './TrackList.jsx'
+import ApiList from './ApiList.jsx'
 
 function Main({
   tracks,
@@ -20,6 +21,7 @@ function Main({
         onTogglePlayback={onTogglePlayback}
         onRemoveTrack={onRemoveTrack}
       />
+      <ApiList />
     </main>
   )
 }

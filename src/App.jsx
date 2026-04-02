@@ -36,25 +36,20 @@ const initialTracks = [
 function App() {
   const appTitle = 'Playlist Manager'
   const [filterMode, setFilterMode] = useState('all')
-  const [tracks, setTracks] = useState(initialTracks)
-
-  useEffect(() => {
+  const [tracks, setTracks] = useState(() => {
     const storedTracks = localStorage.getItem(LOCAL_STORAGE_KEY)
 
     if (!storedTracks) {
-      return
+      return initialTracks
     }
 
     try {
       const parsedTracks = JSON.parse(storedTracks)
-
-      if (Array.isArray(parsedTracks)) {
-        setTracks(parsedTracks)
-      }
+      return Array.isArray(parsedTracks) ? parsedTracks : initialTracks
     } catch {
-      setTracks(initialTracks)
+      return initialTracks
     }
-  }, [])
+  })
 
   useEffect(() => {
     localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(tracks))
