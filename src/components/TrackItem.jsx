@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+
 function TrackItem({
   id,
   title,
@@ -36,6 +38,9 @@ function TrackItem({
         >
           Remove
         </button>
+        <Link to={`/track/${id}`} className="details-link">
+          Details
+        </Link>
       </div>
     </article>
   )

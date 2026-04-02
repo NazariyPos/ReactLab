@@ -1,7 +1,12 @@
 import { useEffect, useState } from 'react'
+import { Route, Routes } from 'react-router-dom'
 import Header from './components/Header.jsx'
-import Main from './components/Main.jsx'
 import Footer from './components/Footer.jsx'
+import AboutPage from './pages/AboutPage.jsx'
+import HomePage from './pages/HomePage.jsx'
+import NotFoundPage from './pages/NotFoundPage.jsx'
+import TrackDetailsPage from './pages/TrackDetailsPage.jsx'
+import TracksPage from './pages/TracksPage.jsx'
 import './styles/app.css'
 
 const LOCAL_STORAGE_KEY = 'playlist-manager-tracks'
@@ -79,14 +84,36 @@ function App() {
     <>
       <div className="app">
         <Header title={appTitle} activeTracksCount={activeTracksCount} />
-        <Main
-          tracks={tracks}
-          filterMode={filterMode}
-          onChangeFilter={setFilterMode}
-          onAddTrack={handleAddTrack}
-          onTogglePlayback={handleTogglePlayback}
-          onRemoveTrack={handleRemoveTrack}
-        />
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <HomePage
+                totalTracks={tracks.length}
+                activeTracksCount={activeTracksCount}
+              />
+            }
+          />
+          <Route
+            path="/tracks"
+            element={
+              <TracksPage
+                tracks={tracks}
+                filterMode={filterMode}
+                onChangeFilter={setFilterMode}
+                onAddTrack={handleAddTrack}
+                onTogglePlayback={handleTogglePlayback}
+                onRemoveTrack={handleRemoveTrack}
+              />
+            }
+          />
+          <Route path="/about" element={<AboutPage />} />
+          <Route
+            path="/track/:id"
+            element={<TrackDetailsPage tracks={tracks} />}
+          />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
         <Footer totalTracks={tracks.length} activeTracksCount={activeTracksCount} />
       </div>
     </>
