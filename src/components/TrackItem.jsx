@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { useTheme } from '../context/ThemeContext.jsx'
 
 function TrackItem({
   id,
@@ -10,8 +11,16 @@ function TrackItem({
   onTogglePlayback,
   onRemoveTrack,
 }) {
+  const { theme } = useTheme()
+
   return (
-    <article className={isPlaying ? 'track-item playing' : 'track-item'}>
+    <article
+      className={
+        isPlaying
+          ? `track-item playing track-item--${theme}`
+          : `track-item track-item--${theme}`
+      }
+    >
       <div className="track-meta">
         <h3>{title}</h3>
         <p>{artist}</p>

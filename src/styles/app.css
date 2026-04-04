@@ -63,6 +63,14 @@ h1 {
   background: #eef8f4;
 }
 
+.theme-toggle {
+  border: 1px solid var(--ring);
+  border-radius: 999px;
+  padding: 0.35rem 0.8rem;
+  background: transparent;
+  color: var(--ink);
+}
+
 .page {
   padding: 1rem 0.3rem;
 }
@@ -70,7 +78,7 @@ h1 {
 .page-card {
   border: 1px solid #e4d9c9;
   border-radius: 14px;
-  background: #fffef9;
+  background: var(--surface-strong);
   padding: 1rem;
 }
 
@@ -197,12 +205,36 @@ h1 {
   border: 1px solid #e4d9c9;
   border-radius: 14px;
   padding: 0.8rem;
-  background: #fffef9;
+  background: var(--surface-strong);
 }
 
 .track-item.playing {
   border-color: #8ccab3;
   background: #f2fbf7;
+}
+
+[data-theme='dark'] .app {
+  border-color: #364357;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme='dark'] .nav-link.active {
+  background: #26374d;
+  color: #b7d9ff;
+}
+
+[data-theme='dark'] .track-item {
+  border-color: #3a475f;
+}
+
+[data-theme='dark'] .track-item.playing {
+  border-color: #3a8f6a;
+  background: #213b34;
+}
+
+[data-theme='dark'] .app-footer,
+[data-theme='dark'] .app-header {
+  border-color: #3a475f;
 }
 
 .track-meta h3 {

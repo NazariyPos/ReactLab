@@ -1,8 +1,11 @@
 import { NavLink } from 'react-router-dom'
+import { useTheme } from '../context/ThemeContext.jsx'
 
 function Header({ title, activeTracksCount }) {
+  const { theme, toggleTheme } = useTheme()
+
   return (
-    <header className="app-header">
+    <header className={`app-header app-header--${theme}`}>
       <div>
         <p className="eyebrow">Music Workspace</p>
         <h1>{title}</h1>
@@ -27,6 +30,9 @@ function Header({ title, activeTracksCount }) {
         >
           About
         </NavLink>
+        <button type="button" className="theme-toggle" onClick={toggleTheme}>
+          {theme === 'light' ? 'Dark mode' : 'Light mode'}
+        </button>
       </nav>
     </header>
   )

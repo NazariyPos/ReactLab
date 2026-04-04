@@ -12,16 +12,34 @@
   --accent-strong: #085f44;
   --danger: #b42318;
   --ring: #f0c77a;
+  --surface-strong: #fffef9;
+  --page-glow-a: #fff6de;
+  --page-glow-b: #d7efe4;
 
   color: var(--ink);
-  background: radial-gradient(circle at 15% 10%, #fff6de 0%, transparent 45%),
-    radial-gradient(circle at 90% 90%, #d7efe4 0%, transparent 40%),
+  background: radial-gradient(circle at 15% 10%, var(--page-glow-a) 0%, transparent 45%),
+    radial-gradient(circle at 90% 90%, var(--page-glow-b) 0%, transparent 40%),
     var(--bg);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+[data-theme='dark'] {
+  --bg: #171a21;
+  --surface: #1f2530;
+  --surface-muted: #2a3342;
+  --surface-strong: #202734;
+  --ink: #e8edf7;
+  --ink-soft: #a8b3c7;
+  --accent: #47b588;
+  --accent-strong: #7dd9b2;
+  --danger: #f28b82;
+  --ring: #6aa3ff;
+  --page-glow-a: #1f2b3f;
+  --page-glow-b: #1a2f2a;
 }
 
 * {
@@ -32,6 +50,7 @@ body {
   margin: 0;
   min-height: 100vh;
   color: var(--ink);
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 button {

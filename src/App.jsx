@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
+import { ThemeProvider } from './context/ThemeContext.jsx'
 import AboutPage from './pages/AboutPage.jsx'
 import HomePage from './pages/HomePage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
@@ -82,40 +83,42 @@ function App() {
 
   return (
     <>
-      <div className="app">
-        <Header title={appTitle} activeTracksCount={activeTracksCount} />
-        <Routes>
-          <Route
-            path="/"
-            element={
-              <HomePage
-                totalTracks={tracks.length}
-                activeTracksCount={activeTracksCount}
-              />
-            }
-          />
-          <Route
-            path="/tracks"
-            element={
-              <TracksPage
-                tracks={tracks}
-                filterMode={filterMode}
-                onChangeFilter={setFilterMode}
-                onAddTrack={handleAddTrack}
-                onTogglePlayback={handleTogglePlayback}
-                onRemoveTrack={handleRemoveTrack}
-              />
-            }
-          />
-          <Route path="/about" element={<AboutPage />} />
-          <Route
-            path="/track/:id"
-            element={<TrackDetailsPage tracks={tracks} />}
-          />
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
-        <Footer totalTracks={tracks.length} activeTracksCount={activeTracksCount} />
-      </div>
+      <ThemeProvider>
+        <div className="app">
+          <Header title={appTitle} activeTracksCount={activeTracksCount} />
+          <Routes>
+            <Route
+              path="/"
+              element={
+                <HomePage
+                  totalTracks={tracks.length}
+                  activeTracksCount={activeTracksCount}
+                />
+              }
+            />
+            <Route
+              path="/tracks"
+              element={
+                <TracksPage
+                  tracks={tracks}
+                  filterMode={filterMode}
+                  onChangeFilter={setFilterMode}
+                  onAddTrack={handleAddTrack}
+                  onTogglePlayback={handleTogglePlayback}
+                  onRemoveTrack={handleRemoveTrack}
+                />
+              }
+            />
+            <Route path="/about" element={<AboutPage />} />
+            <Route
+              path="/track/:id"
+              element={<TrackDetailsPage tracks={tracks} />}
+            />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+          <Footer totalTracks={tracks.length} activeTracksCount={activeTracksCount} />
+        </div>
+      </ThemeProvider>
     </>
   )
 }
